@@ -1,0 +1,57 @@
+.pb-additional-typography-panel {
+	grid-column-start: 1;
+	grid-column-end: -1;
+	width: 100%;
+	max-width: 100%;
+}
+
+.pb-additional-typography-panel .components-tools-panel-item {
+	margin-bottom: 16px;
+	display: block;
+	width: 100%;
+}
+
+.pb-additional-typography-panel .components-tools-panel-item:last-child {
+	margin-bottom: 0;
+}
+
+.pb-additional-typography-panel .components-tools-panel-item > * {
+	width: 100%;
+	max-width: 100%;
+}
+
+.pb-additional-typography-panel .components-base-control {
+	width: 100%;
+	max-width: 100%;
+}
+
+.pb-additional-typography-panel .components-range-control {
+	margin-bottom: 0;
+	width: 100%;
+	max-width: 100%;
+}
+
+.pb-additional-typography-panel .components-input-control__container,
+.pb-additional-typography-panel .components-range-control__wrapper {
+	width: 100%;
+}
+
+.pb-additional-typography-panel .components-input-control {
+	width: 100%;
+	max-width: 100%;
+}
+
+.pb-additional-typography-panel .components-input-control__input {
+	min-width: 96px;
+	width: 100%;
+}
+
+.pb-spacing-panel .pb-spacing-subheading {
+	margin: 8px 0 16px;
+	font-size: 11px;
+	line-height: 1.4;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #6b7280;
+}

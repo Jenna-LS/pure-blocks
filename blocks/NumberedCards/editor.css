@@ -1,0 +1,38 @@
+/**
+ * Numbered Cards Block Editor Styles
+ */
+
+.pb-numbered-cards-block .button-settings {
+	padding: 12px 0 20px;
+	border-top: 1px dashed #ddd;
+}
+
+.pb-numbered-cards-block .button-settings:first-child {
+	border-top: none;
+	padding-top: 0;
+}
+
+.pb-numbered-cards-block .button-settings h3 {
+	margin-top: 0;
+	margin-bottom: 12px;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.pb-numbered-cards-block .pb-buttons-block__media-preview {
+	display: block;
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+	margin-bottom: 12px;
+}
+
+.pb-spacing-panel .pb-spacing-subheading {
+	margin: 8px 0 16px;
+	font-size: 11px;
+	line-height: 1.4;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #6b7280;
+}

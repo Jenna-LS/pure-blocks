@@ -1,0 +1,102 @@
+/**
+ * Shared button styles for Pure Blocks.
+ */
+
+.btn {
+	font-family: "Inter", sans-serif;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 28.8px;
+	text-align: center;
+	padding: 11px 24px;
+	color: #37446c;
+	border-radius: 2px;
+	border: 1px solid #37446c33;
+	background: transparent;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	text-decoration: none;
+	transition:
+		color 220ms ease,
+		background-color 220ms ease,
+		border-color 220ms ease,
+		box-shadow 220ms ease;
+}
+
+.btn:hover {
+	background-color: #3b5bbe;
+	color: #ffffff;
+	border-color: #3b5bbe;
+}
+
+.btn-block {
+	width: 100%;
+}
+
+.btn-blue {
+	background-color: #3b5bbe;
+	color: #ffffff;
+	border-color: #3b5bbe;
+}
+
+.btn-blue:hover {
+	background-color: #ffffff;
+	color: #37446c;
+	border-color: #37446c;
+}
+
+.btn-bluegray {
+	background-color: #37446c;
+	color: #fafaf8;
+	border-color: #37446c;
+}
+
+.btn-bluegray:hover {
+	background-color: #fafaf8;
+	color: #37446c;
+	border-color: #37446c;
+}
+
+.btn-black {
+	background-color: #000000;
+	color: #ffffff;
+	border-color: #000000;
+}
+
+.btn-black:hover {
+	background-color: #ffffff;
+	color: #37446c;
+	border-color: #000000;
+}
+
+.btn-orange {
+	background-color: #ff9706;
+	color: #ffffff;
+	border-color: #ff9706;
+}
+
+.btn-orange:hover {
+	background-color: #ffffff;
+	color: #393d4f;
+	border-color: #000000;
+}
+
+.btn-arrow::after {
+	content: "";
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.1665 9.99999H15.8332M15.8332 9.99999L9.99984 4.16666M15.8332 9.99999L9.99984 15.8333' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 20px 20px;
+	mask: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.1665 9.99999H15.8332M15.8332 9.99999L9.99984 4.16666M15.8332 9.99999L9.99984 15.8333' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 20px 20px;
+}
+
+.btn-icon {
+	width: 20px;
+	height: 20px;
+	object-fit: contain;
+	flex-shrink: 0;
+}

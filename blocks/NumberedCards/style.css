@@ -1,0 +1,104 @@
+/**
+ * Numbered Cards Block Styles
+ */
+
+.pb-numbered-cards-block {
+	width: 100%;
+	padding-top: var(--pb-numbered-cards-padding-top, 0);
+	padding-bottom: var(--pb-numbered-cards-padding-bottom, 0);
+}
+
+.pb-numbered-cards {
+	display: flex;
+	flex-direction: column;
+	gap: var(--pb-numbered-cards-gap, 16px);
+}
+
+.pb-numbered-cards.pb-numbered-cards--grid {
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: calc(var(--pb-numbered-cards-gap, 16px) * 2.5);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.pb-numbered-cards.pb-numbered-cards--grid .pb-numbered-card {
+	flex: 0 1 calc(50% - (calc(var(--pb-numbered-cards-gap, 16px) * 2.5) / 2));
+	max-width: calc(50% - (calc(var(--pb-numbered-cards-gap, 16px) * 2.5) / 2));
+}
+
+.pb-numbered-card {
+	border-radius: 5px;
+	padding: 32px;
+	border: 1px solid #e5e5e0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.pb-numbered-card__number {
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 21.76px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #4a8b2c;
+	padding-bottom: 4px;
+}
+
+.pb-numbered-card__number--blue {
+	color: #2c7cab;
+}
+
+.pb-numbered-card__heading {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	width: 100%;
+	margin-bottom: 16px;
+}
+
+.pb-numbered-card__heading-icon {
+	display: inline-block;
+	max-width: 44px;
+	height: auto;
+	flex-shrink: 0;
+}
+
+.pb-numbered-card__title {
+	font-weight: 600;
+	font-size: 18px;
+	line-height: 1.35;
+	margin-bottom: 0;
+}
+
+.pb-numbered-card__text {
+	color: #5f5b54;
+}
+
+@media screen and (max-width: 1024px) {
+	.pb-numbered-cards-block {
+		padding-top: var(--pb-numbered-cards-padding-top-mobile, var(--pb-numbered-cards-padding-top, 0));
+		padding-bottom: var(--pb-numbered-cards-padding-bottom-mobile, var(--pb-numbered-cards-padding-bottom, 0));
+	}
+
+	.pb-numbered-cards {
+		gap: var(--pb-numbered-cards-mobile-gap, var(--pb-numbered-cards-gap, 16px));
+	}
+
+	.pb-numbered-cards.pb-numbered-cards--grid {
+		gap: var(--pb-numbered-cards-mobile-gap, var(--pb-numbered-cards-gap, 16px));
+	}
+
+	.pb-numbered-cards.pb-numbered-cards--grid .pb-numbered-card {
+		flex-basis: 100%;
+		max-width: 100%;
+	}
+
+	.pb-numbered-card {
+		padding: 20px;
+	}
+}

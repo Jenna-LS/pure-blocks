@@ -1,0 +1,33 @@
+/**
+ * Page Hero Block Editor Styles
+ */
+
+.pb-page-hero-editor__media {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pb-page-hero-editor__media-preview {
+	display: block;
+	width: 100%;
+	max-width: 180px;
+	height: auto;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+	margin-bottom: 12px;
+}
+
+.pb-page-hero .pb-page-hero__content .block-editor-block-list__layout {
+	width: 100%;
+}
+
+.pb-spacing-panel .pb-spacing-subheading {
+	margin: 8px 0 16px;
+	font-size: 11px;
+	line-height: 1.4;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #6b7280;
+}

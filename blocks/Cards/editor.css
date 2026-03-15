@@ -1,0 +1,66 @@
+/**
+ * Cards Block Editor Styles
+ */
+
+.pb-cards-block .pb-card {
+	pointer-events: none;
+}
+
+.pb-cards-editor__item-settings {
+	padding: 12px 0 20px;
+	border-top: 1px dashed #ddd;
+}
+
+.pb-cards-editor__item-settings:first-child {
+	border-top: none;
+	padding-top: 0;
+}
+
+.pb-cards-editor__item-settings h3 {
+	margin-top: 0;
+	margin-bottom: 12px;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.pb-cards-editor__button-settings {
+	margin: 12px 0;
+}
+
+.pb-cards-editor__button-settings summary {
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 15px;
+	margin-bottom: 12px;
+}
+
+.pb-cards-editor__icons-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pb-cards-editor__icon-item {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pb-cards-editor__icon-preview {
+	display: block;
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+	margin-bottom: 12px;
+}
+
+.pb-layout-subheading,
+.pb-spacing-panel .pb-spacing-subheading {
+	margin: 8px 0 16px;
+	font-size: 11px;
+	line-height: 1.4;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #6b7280;
+}

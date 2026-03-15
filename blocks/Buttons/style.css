@@ -1,0 +1,115 @@
+/**
+ * Buttons Block Styles
+ */
+
+@import url("../../assets/css/buttons.css");
+
+.pb-buttons-block {
+    width: 100%;
+    padding-top: var(--pb-buttons-padding-top, 0);
+    padding-bottom: var(--pb-buttons-padding-bottom, 0);
+}
+
+.pb-buttons-block .pb-buttons {
+    display: inline-flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--pb-buttons-gap, 16px);
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.pb-buttons--align-center {
+    justify-content: center;
+}
+
+.pb-buttons--align-left {
+    justify-content: flex-start;
+}
+
+.pb-buttons--align-right {
+    justify-content: flex-end;
+}
+
+.pb-buttons--direction-column {
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.pb-buttons--direction-column.pb-buttons--align-center {
+    align-items: center;
+}
+
+.pb-buttons--direction-column.pb-buttons--align-left {
+    align-items: flex-start;
+}
+
+.pb-buttons--direction-column.pb-buttons--align-right {
+    align-items: flex-end;
+}
+
+.pb-buttons .btn {
+    min-width: 203px;
+}
+
+.pb-buttons__text {
+    display: inline-block;
+}
+
+.pb-buttons__text strong {
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .pb-buttons-block {
+        padding-top: var(--pb-buttons-padding-top-mobile, var(--pb-buttons-padding-top, 0));
+        padding-bottom: var(--pb-buttons-padding-bottom-mobile, var(--pb-buttons-padding-bottom, 0));
+    }
+
+    .pb-buttons-block .pb-buttons {
+        gap: var(--pb-buttons-mobile-gap, var(--pb-buttons-gap, 16px));
+    }
+
+    .pb-buttons--mobile-align-center {
+        justify-content: center;
+    }
+
+    .pb-buttons--mobile-align-left {
+        justify-content: flex-start;
+    }
+
+    .pb-buttons--mobile-align-right {
+        justify-content: flex-end;
+    }
+
+    .pb-buttons--mobile-direction-row {
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+
+    .pb-buttons--mobile-direction-column {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .pb-buttons--mobile-direction-row .btn {
+        width: auto;
+    }
+
+    .pb-buttons--mobile-direction-column .btn {
+        width: 100%;
+    }
+
+    .pb-buttons--mobile-direction-column.pb-buttons--mobile-align-center {
+        align-items: center;
+    }
+
+    .pb-buttons--mobile-direction-column.pb-buttons--mobile-align-left {
+        align-items: flex-start;
+    }
+
+    .pb-buttons--mobile-direction-column.pb-buttons--mobile-align-right {
+        align-items: flex-end;
+    }
+}

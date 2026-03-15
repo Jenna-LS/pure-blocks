@@ -1,0 +1,104 @@
+/**
+ * Container Block Styles
+ */
+
+.pb-container {
+	width: 100%;
+	padding-top: var(--pb-container-padding-top, 0);
+	padding-bottom: var(--pb-container-padding-bottom, 0);
+	position: relative;
+	overflow: hidden;
+}
+
+.pb-container--background-color {
+	background-color: var(--pb-container-background-color, transparent);
+}
+
+.pb-container--background-image {
+	background-image: var(--pb-container-background-image);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.pb-container__shell {
+	width: 100%;
+	position: relative;
+	z-index: 1;
+}
+
+.pb-container__overlay {
+	position: absolute;
+	inset: 0;
+	background-color: var(--pb-container-overlay-color, transparent);
+	pointer-events: none;
+}
+
+.pb-container__shell--width-full {
+	width: 100%;
+	max-width: none;
+}
+
+.pb-container__shell--width-custom {
+	width: min(100%, var(--pb-container-custom-width, 100%));
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.pb-container__inner {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	width: 100%;
+	gap: var(--pb-container-gap, 16px);
+}
+
+.pb-container__inner > * {
+	min-width: 0;
+}
+
+.pb-container__inner--align-center {
+	align-items: center;
+}
+
+.pb-container__inner--align-left {
+	align-items: flex-start;
+}
+
+.pb-container__inner--align-right {
+	align-items: flex-end;
+}
+
+@media (max-width: 1024px) {
+	.pb-container {
+		padding-top: var(--pb-container-padding-top-mobile, var(--pb-container-padding-top, 0));
+		padding-bottom: var(--pb-container-padding-bottom-mobile, var(--pb-container-padding-bottom, 0));
+	}
+
+	.pb-container__shell--width-mobile-full {
+		width: 100%;
+		max-width: none;
+	}
+
+	.pb-container__shell--width-mobile-custom {
+		width: min(100%, var(--pb-container-custom-width-mobile, 360px));
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.pb-container__inner {
+		gap: var(--pb-container-gap-mobile, var(--pb-container-gap, 16px));
+	}
+
+	.pb-container__inner--mobile-align-center {
+		align-items: center;
+	}
+
+	.pb-container__inner--mobile-align-left {
+		align-items: flex-start;
+	}
+
+	.pb-container__inner--mobile-align-right {
+		align-items: flex-end;
+	}
+}

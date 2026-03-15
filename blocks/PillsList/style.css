@@ -1,0 +1,49 @@
+/**
+ * Pills List Block Styles
+ */
+
+.pb-pills-list {
+	margin-top: var(--pb-pills-list-margin-top, 0);
+	margin-bottom: var(--pb-pills-list-margin-bottom, 0);
+}
+
+.pb-pills-list__items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--pb-pills-list-gap, 8px);
+}
+
+.pb-pills-list__item {
+	background-color: var(--pb-pills-list-item-bg, #ffffff);
+	border-radius: 10px;
+	padding: 20px;
+	border: 1px solid var(--pb-pills-list-item-border, transparent);
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.pb-pills-list__icon {
+	width: 24px;
+	height: 24px;
+	flex: 0 0 24px;
+	object-fit: contain;
+}
+
+.pb-pills-list__text {
+	font-weight: 500;
+	font-size: 16px;
+	line-height: 1.5;
+	color: rgba(27, 32, 53, 0.9);
+}
+
+@media screen and (max-width: 1024px) {
+	.pb-pills-list {
+		margin-top: var(--pb-pills-list-margin-top-mobile, var(--pb-pills-list-margin-top, 0));
+		margin-bottom: var(--pb-pills-list-margin-bottom-mobile, var(--pb-pills-list-margin-bottom, 0));
+	}
+
+	.pb-pills-list__items {
+		gap: var(--pb-pills-list-gap-mobile, var(--pb-pills-list-gap, 8px));
+	}
+}
