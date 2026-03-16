@@ -24,6 +24,7 @@ $gap = $attributes['gap'] ?? 20;
 $mobile_gap = $attributes['mobileGap'] ?? 20;
 $type = $attributes['type'] ?? 'default';
 $show_icons = ! empty( $attributes['showIcons'] );
+$wide_icons = ! empty( $attributes['wideIcons'] );
 $show_buttons = ! empty( $attributes['showButtons'] );
 
 $block_style = '--pb-cards-columns: ' . esc_attr( $columns ) . ';';
@@ -93,7 +94,6 @@ $allowed_button_html = array(
 			$title = $item['title'] ?? '';
 			$text = $item['text'] ?? '';
 			$icons = $item['icons'] ?? array();
-			$wide_icons = ! empty( $item['wideIcons'] );
 			?>
 			<div class="<?php echo esc_attr( implode( ' ', $card_classes ) ); ?>">
 				<?php if ( $show_icons && ! empty( $icons ) ) : ?>

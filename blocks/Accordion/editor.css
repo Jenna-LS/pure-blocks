@@ -1,0 +1,20 @@
+/**
+ * Accordion Block Editor Styles
+ */
+
+.pb-accordion-editor__item-settings {
+	padding: 12px 0 20px;
+	border-top: 1px dashed #ddd;
+}
+
+.pb-accordion-editor__item-settings:first-child {
+	border-top: none;
+	padding-top: 0;
+}
+
+.pb-accordion-editor__item-settings h3 {
+	margin-top: 0;
+	margin-bottom: 12px;
+	font-weight: 600;
+	font-size: 14px;
+}

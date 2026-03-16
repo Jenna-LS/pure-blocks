@@ -18,6 +18,18 @@
 	margin-bottom: var(--pb-margin-bottom);
 }
 
+.pb-columns-block.has-pb-margin-top {
+	margin-top: var(--pb-margin-top);
+}
+
+.pb-columns-block.has-pb-margin-bottom {
+	margin-bottom: var(--pb-margin-bottom);
+}
+
+.pb-columns-block {
+	gap: var(--pb-columns-gap, var(--wp--style--block-gap, 32px));
+}
+
 @media (max-width: 1024px) {
 	.pb-rich-text-block.has-pb-margin-top-mobile {
 		margin-top: var(--pb-margin-top-mobile);
@@ -37,5 +49,17 @@
 
 	.pb-spacing-block.has-pb-margin-bottom-mobile {
 		margin-bottom: var(--pb-margin-bottom-mobile);
+	}
+
+	.pb-columns-block.has-pb-margin-top-mobile {
+		margin-top: var(--pb-margin-top-mobile);
+	}
+
+	.pb-columns-block.has-pb-margin-bottom-mobile {
+		margin-bottom: var(--pb-margin-bottom-mobile);
+	}
+
+	.pb-columns-block {
+		gap: var(--pb-columns-gap-mobile, var(--pb-columns-gap, var(--wp--style--block-gap, 32px)));
 	}
 }

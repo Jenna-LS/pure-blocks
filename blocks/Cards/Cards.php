@@ -22,7 +22,6 @@ class Cards extends Block {
 				array(
 					'title'          => 'Card title',
 					'text'           => 'Card text',
-					'wideIcons'      => false,
 					'icons'          => array(),
 					'buttonTextHtml' => '',
 					'buttonUrl'      => '',
@@ -75,6 +74,10 @@ class Cards extends Block {
 		'showIcons' => array(
 			'type'    => 'boolean',
 			'default' => true,
+		),
+		'wideIcons' => array(
+			'type'    => 'boolean',
+			'default' => false,
 		),
 		'iconSize' => array(
 			'type'    => 'number',

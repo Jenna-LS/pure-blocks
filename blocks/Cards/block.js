@@ -51,7 +51,6 @@ function getDefaultItem() {
 	return {
 		title: 'Card title',
 		text: 'Card text',
-		wideIcons: false,
 		icons: [],
 		buttonTextHtml: '',
 		buttonUrl: '',
@@ -251,6 +250,10 @@ registerBlockType('pure-blocks/cards', {
 		showIcons: {
 			type: 'boolean',
 			default: true,
+		},
+		wideIcons: {
+			type: 'boolean',
+			default: false,
 		},
 		iconSize: {
 			type: 'number',
@@ -486,7 +489,12 @@ registerBlockType('pure-blocks/cards', {
 								step: 4,
 							}),
 					  ]
-					: null
+					: null,
+				createElement(ToggleControl, {
+					label: __('Show buttons'),
+					checked: !!attributes.showButtons,
+					onChange: (value) => setAttributes({ showButtons: value }),
+				})
 			),
 			createElement(
 				PanelBody,
@@ -602,6 +610,12 @@ registerBlockType('pure-blocks/cards', {
 				}),
 				attributes.showIcons
 					? [
+							createElement(ToggleControl, {
+								key: 'icon-wide',
+								label: __('Wide icons'),
+								checked: !!attributes.wideIcons,
+								onChange: (value) => setAttributes({ wideIcons: value }),
+							}),
 							createElement(RangeControl, {
 								key: 'icon-size',
 								label: __('Icon Size (px)'),
@@ -632,15 +646,6 @@ registerBlockType('pure-blocks/cards', {
 							}),
 					  ]
 					: null
-			),
-			createElement(
-				PanelBody,
-				{ title: __('Buttons'), initialOpen: false, key: 'buttons' },
-				createElement(ToggleControl, {
-					label: __('Show button'),
-					checked: !!attributes.showButtons,
-					onChange: (value) => setAttributes({ showButtons: value }),
-				})
 			),
 		]
 			.concat(
@@ -675,11 +680,6 @@ registerBlockType('pure-blocks/cards', {
 								? createElement(
 										'div',
 										{},
-										createElement(ToggleControl, {
-											label: __('Wide icons'),
-											checked: !!item.wideIcons,
-											onChange: (value) => updateItem(index, 'wideIcons', value),
-										}),
 										createElement(
 											BaseControl,
 											{ label: __('Icons') },
@@ -848,7 +848,7 @@ registerBlockType('pure-blocks/cards', {
 								'div',
 								{
 									className:
-										'pb-card__icons' + (item.wideIcons ? ' pb-card__icons--wide' : ''),
+										'pb-card__icons' + (attributes.wideIcons ? ' pb-card__icons--wide' : ''),
 								},
 								item.icons.map((icon, iconIndex) =>
 									createElement('img', {
