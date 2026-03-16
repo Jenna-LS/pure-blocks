@@ -1,0 +1,13 @@
+/**
+ * Split Section editor styles
+ */
+
+.pb-split-section-editor .pb-split-section__col {
+	min-height: 160px;
+}
+
+.pb-split-section-editor .pb-split-section__inner > .block-editor-inner-blocks > .block-editor-block-list__layout {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}

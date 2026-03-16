@@ -2,6 +2,8 @@ import { InspectorControls } from '@wordpress/block-editor';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { createElement, Fragment } from '@wordpress/element';
 import { addFilter } from '@wordpress/hooks';
+import { PanelBody, ToggleControl } from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
 
 import {
 	SPACING_MARGIN_ATTRIBUTES,
@@ -11,9 +13,20 @@ import {
 
 const SUPPORTED_BLOCKS = ['core/image', 'core/separator'];
 const EXTENSION_CLASS = 'pb-spacing-block';
+const IMAGE_FULL_WIDTH_CLASS = 'pb-image-full-width';
+const IMAGE_ATTRIBUTES = {
+	fullWidth: {
+		type: 'boolean',
+		default: false,
+	},
+};
 
 function isSupportedBlock(name) {
 	return SUPPORTED_BLOCKS.includes(name);
+}
+
+function isImageBlock(name) {
+	return name === 'core/image';
 }
 
 function hasValue(value) {
@@ -39,6 +52,10 @@ function getExtensionClassNames(attributes = {}) {
 		classes.push('has-pb-margin-bottom-mobile');
 	}
 
+	if (attributes.fullWidth) {
+		classes.push(IMAGE_FULL_WIDTH_CLASS);
+	}
+
 	return classes.join(' ');
 }
 
@@ -61,13 +78,14 @@ addFilter(
 			return settings;
 		}
 
-		return {
-			...settings,
-			attributes: {
-				...(settings.attributes || {}),
-				...SPACING_MARGIN_ATTRIBUTES,
-			},
-		};
+			return {
+				...settings,
+				attributes: {
+					...(settings.attributes || {}),
+					...SPACING_MARGIN_ATTRIBUTES,
+					...(isImageBlock(name) ? IMAGE_ATTRIBUTES : {}),
+				},
+			};
 	}
 );
 
@@ -87,6 +105,18 @@ addFilter(
 				createElement(
 					InspectorControls,
 					{},
+					isImageBlock(props.name)
+						? createElement(
+								PanelBody,
+								{ title: __('Image'), initialOpen: false },
+								createElement(ToggleControl, {
+									label: __('Full width'),
+									checked: !!props.attributes.fullWidth,
+									onChange: (value) =>
+										props.setAttributes({ fullWidth: value }),
+								})
+						  )
+						: null,
 					renderSpacingPanels({
 						attributes: props.attributes,
 						setAttributes: props.setAttributes,

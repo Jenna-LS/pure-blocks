@@ -18,7 +18,7 @@ import {
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
-import { SPACING_ATTRIBUTES, getSpacingStyleVars, renderSpacingPanels } from '../../modules/spacing';
+import { SPACING_ATTRIBUTES, getSpacingStyleVars, renderSpacingPanels } from '../../assets/js/modules/spacing';
 
 const LAYOUT_OPTIONS = [
 	{ value: 'stack', label: __('Stack') },
@@ -103,7 +103,7 @@ function getNumberValue(item, index, attributes) {
 registerBlockType('pure-blocks/numbered-cards', {
 	title: __('PB: Numbered Cards'),
 	icon: 'editor-ol',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',

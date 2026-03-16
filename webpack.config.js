@@ -13,7 +13,7 @@ glob.sync('./blocks/*/block.js').forEach((file) => {
   entries[`blocks/${name}`] = path.resolve(__dirname, file);
 });
 
-glob.sync('./extensions/*.js').forEach((file) => {
+glob.sync('./assets/js/extensions/*.js').forEach((file) => {
   const name = path.basename(file, '.js');
   entries[`extensions/${name}`] = path.resolve(__dirname, file);
 });

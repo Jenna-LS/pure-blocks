@@ -15,18 +15,18 @@ import {
 	getDefaultButton,
 	renderButtonPreview,
 	renderButtonsPanel,
-} from '../../modules/buttons';
+} from '../../assets/js/modules/buttons';
 import {
 	LAYOUT_ATTRIBUTES,
 	getLayoutClassNames,
 	getLayoutStyleVars,
 	renderLayoutPanels,
-} from '../../modules/layout';
+} from '../../assets/js/modules/layout';
 import {
 	SPACING_ATTRIBUTES,
 	getSpacingStyleVars,
 	renderSpacingPanels,
-} from '../../modules/spacing';
+} from '../../assets/js/modules/spacing';
 
 function getButtonsContainerClassNames(attributes) {
 	return getLayoutClassNames(attributes, {
@@ -56,7 +56,7 @@ function getButtonsBlockStyle(attributes) {
 registerBlockType('pure-blocks/buttons', {
 	title: __('PB: Buttons'),
 	icon: 'button',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',

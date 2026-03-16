@@ -18,6 +18,24 @@
 	margin-bottom: var(--pb-margin-bottom);
 }
 
+.pb-spacing-block.pb-image-full-width img {
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.pb-spacing-block.pb-image-full-width .components-resizable-box__container,
+.pb-spacing-block.pb-image-full-width .components-resizable-box__container img,
+.pb-spacing-block.pb-image-full-width .wp-block-image img,
+.pb-spacing-block.pb-image-full-width figure img {
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
 .pb-columns-block.has-pb-margin-top {
 	margin-top: var(--pb-margin-top);
 }

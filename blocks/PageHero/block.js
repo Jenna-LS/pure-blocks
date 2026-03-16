@@ -26,7 +26,7 @@ import {
 	SPACING_ATTRIBUTES,
 	getSpacingStyleVars,
 	renderSpacingPanels,
-} from '../../modules/spacing';
+} from '../../assets/js/modules/spacing';
 
 const MEDIA_MODE_OPTIONS = [
 	{ value: 'cover', label: __('Cover') },
@@ -98,7 +98,7 @@ function getBlockStyle(attributes) {
 registerBlockType('pure-blocks/page-hero', {
 	title: __('PB: Page Hero'),
 	icon: 'cover-image',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',

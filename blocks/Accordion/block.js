@@ -8,7 +8,7 @@ import {
 	SPACING_MARGIN_ATTRIBUTES,
 	getSpacingStyleVars,
 	renderSpacingPanels,
-} from '../../modules/spacing';
+} from '../../assets/js/modules/spacing';
 
 function getDefaultItem() {
 	return {
@@ -76,7 +76,7 @@ function renderIcon(type) {
 registerBlockType('pure-blocks/accordion', {
 	title: __('PB: Accordion'),
 	icon: 'list-view',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',

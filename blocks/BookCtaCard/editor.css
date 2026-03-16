@@ -1,0 +1,17 @@
+/**
+ * Book CTA Card editor styles
+ */
+
+.pb-book-cta-card-editor__media {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pb-book-cta-card-editor__media-preview {
+	display: block;
+	width: 120px;
+	height: 120px;
+	object-fit: contain;
+	background: #fff;
+}

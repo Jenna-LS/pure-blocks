@@ -25,12 +25,12 @@ import { __ } from '@wordpress/i18n';
 
 import {
 	getLayoutStyleVars,
-} from '../../modules/layout';
+} from '../../assets/js/modules/layout';
 import {
 	SPACING_ATTRIBUTES,
 	getSpacingStyleVars,
 	renderSpacingPanels,
-} from '../../modules/spacing';
+} from '../../assets/js/modules/spacing';
 
 const BACKGROUND_TYPE_OPTIONS = [
 	{ value: 'none', label: __('None') },
@@ -130,7 +130,7 @@ function getContainerInnerStyle(attributes) {
 registerBlockType('pure-blocks/container', {
 	title: __('PB: Container'),
 	icon: 'layout',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',

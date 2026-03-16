@@ -1,0 +1,99 @@
+/**
+ * Book CTA Card styles
+ */
+
+.pb-book-cta-card {
+	display: flex;
+	max-width: 1200px;
+	margin: var(--pb-book-cta-card-margin-top, 0) auto var(--pb-book-cta-card-margin-bottom, 0);
+	background: #ffffff;
+	overflow: hidden;
+}
+
+.pb-book-cta-card__left {
+	width: 367px;
+	flex-shrink: 0;
+	background: var(--pb-book-cta-card-left-bg, #fcfcfc);
+	padding: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pb-book-cta-card__left img {
+	width: 200px;
+	height: auto;
+	display: block;
+}
+
+.pb-book-cta-card__left--cover {
+	padding: 0;
+	overflow: hidden;
+}
+
+.pb-book-cta-card__left--cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pb-book-cta-card__right {
+	flex: 1;
+	padding: 80px 40px 40px;
+	text-align: left;
+}
+
+.pb-book-cta-card__overline {
+	font-family: "Inter", sans-serif;
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 21.76px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #17203d;
+	opacity: 0.6;
+	margin-bottom: 20px;
+}
+
+.pb-book-cta-card__title {
+	font-family: "Inter", sans-serif;
+	font-weight: 600;
+	font-size: 50px;
+	line-height: 1.2;
+	color: #393d4f;
+	margin-bottom: 20px;
+}
+
+.pb-book-cta-card__body {
+	display: flex;
+	flex-direction: column;
+}
+
+@media (max-width: 768px) {
+	.pb-book-cta-card {
+		flex-direction: column;
+		margin-top: var(--pb-book-cta-card-margin-top-mobile, var(--pb-book-cta-card-margin-top, 0));
+		margin-bottom: var(--pb-book-cta-card-margin-bottom-mobile, var(--pb-book-cta-card-margin-bottom, 0));
+	}
+
+	.pb-book-cta-card__left {
+		width: 100%;
+		padding: 40px;
+	}
+
+	.pb-book-cta-card__left--cover {
+		padding: 0;
+	}
+
+	.pb-book-cta-card__left--cover img {
+		height: 300px;
+	}
+
+	.pb-book-cta-card__right {
+		padding: 40px 24px;
+	}
+
+	.pb-book-cta-card__title {
+		font-size: 36px;
+	}
+}

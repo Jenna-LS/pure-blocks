@@ -18,12 +18,12 @@ import {
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
-import { getLayoutStyleVars } from '../../modules/layout';
+import { getLayoutStyleVars } from '../../assets/js/modules/layout';
 import {
 	SPACING_MARGIN_ATTRIBUTES,
 	getSpacingStyleVars,
 	renderSpacingPanels,
-} from '../../modules/spacing';
+} from '../../assets/js/modules/spacing';
 
 function getDefaultItem() {
 	return {
@@ -100,7 +100,7 @@ function getResolvedIcon(item, attributes) {
 registerBlockType('pure-blocks/pills-list', {
 	title: __('PB: Pills List'),
 	icon: 'editor-ul',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',

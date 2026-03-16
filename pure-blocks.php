@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: PureBlocks
- * Description: Gutenberg blocks for PureBlocks.
+ * Description: A custom Gutenberg block library for editorial and marketing layouts.
  * Version: 0.1.0
- * Author: PureBlocks
+ * Author: PureBlocks by EvgeniiaP
  * Text Domain: pure-blocks
  * Domain Path: /languages
  */
@@ -31,6 +31,26 @@ function pure_blocks_load_textdomain() {
 }
 add_action( 'init', 'pure_blocks_load_textdomain' );
 
+function pure_blocks_register_block_category( $categories ) {
+    $pure_blocks_category = array(
+        'slug'  => 'pure-blocks',
+        'title' => __( 'Pure Blocks', PURE_BLOCKS_TEXTDOMAIN ),
+        'icon'  => null,
+    );
+
+    foreach ( $categories as $category ) {
+        if ( isset( $category['slug'] ) && 'pure-blocks' === $category['slug'] ) {
+            return $categories;
+        }
+    }
+
+    return array_merge(
+        array( $pure_blocks_category ),
+        $categories
+    );
+}
+add_filter( 'block_categories_all', 'pure_blocks_register_block_category' );
+
 function pure_blocks_get_asset_metadata( $asset_file ) {
     if ( file_exists( $asset_file ) ) {
         return include $asset_file;
@@ -44,7 +64,7 @@ function pure_blocks_get_asset_metadata( $asset_file ) {
 
 function pure_blocks_enqueue_extension_editor_assets() {
     $script_files = glob( PURE_BLOCKS_DIR . 'build/extensions/*.js' );
-    $style_file  = PURE_BLOCKS_DIR . 'extensions/core-typography-spacing-editor.css';
+    $style_file  = PURE_BLOCKS_DIR . 'assets/css/admin/extensions.css';
 
     if ( $script_files ) {
         foreach ( $script_files as $script_file ) {
@@ -65,7 +85,7 @@ function pure_blocks_enqueue_extension_editor_assets() {
     if ( file_exists( $style_file ) ) {
         wp_enqueue_style(
             'pure-blocks-core-typography-spacing-editor',
-            PURE_BLOCKS_URL . 'extensions/core-typography-spacing-editor.css',
+            PURE_BLOCKS_URL . 'assets/css/admin/extensions.css',
             array( 'wp-components' ),
             filemtime( $style_file )
         );
@@ -74,15 +94,15 @@ function pure_blocks_enqueue_extension_editor_assets() {
 add_action( 'enqueue_block_editor_assets', 'pure_blocks_enqueue_extension_editor_assets' );
 
 function pure_blocks_enqueue_core_text_extensions_style() {
-    $style_file = PURE_BLOCKS_DIR . 'extensions/core-typography-spacing.css';
+    $style_file = PURE_BLOCKS_DIR . 'assets/css/extensions.css';
 
     if ( ! file_exists( $style_file ) ) {
         return;
     }
 
     wp_enqueue_style(
-        'pure-blocks-core-typography-spacing',
-        PURE_BLOCKS_URL . 'extensions/core-typography-spacing.css',
+        'pure-blocks-extensions',
+        PURE_BLOCKS_URL . 'assets/css/extensions.css',
         array(),
         filemtime( $style_file )
     );

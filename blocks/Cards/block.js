@@ -25,9 +25,9 @@ import {
 	SPACING_MARGIN_ATTRIBUTES,
 	getSpacingStyleVars,
 	renderSpacingPanels,
-} from '../../modules/spacing';
-import { getLayoutStyleVars } from '../../modules/layout';
-import { BUTTON_STYLE_OPTIONS, getButtonRelValue, sanitizeButtonTextHtml } from '../../modules/buttons';
+} from '../../assets/js/modules/spacing';
+import { getLayoutStyleVars } from '../../assets/js/modules/layout';
+import { BUTTON_STYLE_OPTIONS, getButtonRelValue, sanitizeButtonTextHtml } from '../../assets/js/modules/buttons';
 
 const ALIGN_OPTIONS = [
 	{ value: 'left', label: __('Left') },
@@ -202,7 +202,7 @@ function renderCardButtonPreview(item, index) {
 registerBlockType('pure-blocks/cards', {
 	title: __('PB: Cards'),
 	icon: 'screenoptions',
-	category: 'widgets',
+	category: 'pure-blocks',
 	attributes: {
 		anchor: {
 			type: 'string',
