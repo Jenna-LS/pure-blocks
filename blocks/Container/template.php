@@ -30,12 +30,17 @@ $custom_width = $attributes['customWidth'] ?? null;
 $custom_width_mobile = $attributes['customWidthMobile'] ?? 360;
 $alignment = $attributes['alignment'] ?? 'left';
 $mobile_alignment = $attributes['mobileAlignment'] ?? '';
+$height_mode = $attributes['heightMode'] ?? 'auto';
+$mobile_height_mode = $attributes['mobileHeightMode'] ?? 'inherit';
+$custom_height = $attributes['customHeight'] ?? null;
+$custom_height_mobile = $attributes['customHeightMobile'] ?? null;
 $padding_top = $attributes['paddingTop'] ?? 0;
 $padding_bottom = $attributes['paddingBottom'] ?? 0;
 $padding_top_mobile = $attributes['paddingTopMobile'] ?? null;
 $padding_bottom_mobile = $attributes['paddingBottomMobile'] ?? null;
 
 $block_classes = array( 'pb-container' );
+$block_classes[] = 'pb-container--height-' . sanitize_html_class( $height_mode );
 
 if ( 'color' === $background_type && $background_color ) {
 	$block_classes[] = 'pb-container--background-color';
@@ -51,6 +56,10 @@ if ( 'image' === $background_type && $background_image_url ) {
 
 if ( $block_class_name ) {
 	$block_classes[] = $block_class_name;
+}
+
+if ( 'inherit' !== $mobile_height_mode ) {
+	$block_classes[] = 'pb-container--height-mobile-' . sanitize_html_class( $mobile_height_mode );
 }
 
 $shell_classes = array(
@@ -104,6 +113,14 @@ if ( 'custom' === $container_width && null !== $custom_width ) {
 
 if ( 'custom' === $container_width_mobile ) {
 	$block_style .= ' --pb-container-custom-width-mobile: ' . esc_attr( $custom_width_mobile ) . 'px;';
+}
+
+if ( 'custom' === $height_mode && null !== $custom_height ) {
+	$block_style .= ' --pb-container-custom-height: ' . esc_attr( $custom_height ) . 'px;';
+}
+
+if ( 'custom' === $mobile_height_mode && null !== $custom_height_mobile ) {
+	$block_style .= ' --pb-container-custom-height-mobile: ' . esc_attr( $custom_height_mobile ) . 'px;';
 }
 
 $inner_style = '--pb-container-gap: 0px;';

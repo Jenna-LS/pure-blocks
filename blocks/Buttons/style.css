@@ -49,8 +49,13 @@
     align-items: flex-end;
 }
 
+.pb-buttons--direction-column .btn {
+    max-width: 100%;
+}
+
 .pb-buttons .btn {
     min-width: 203px;
+    flex: 0 0 auto;
 }
 
 .pb-buttons__text {
@@ -93,12 +98,8 @@
         flex-wrap: nowrap;
     }
 
-    .pb-buttons--mobile-direction-row .btn {
-        width: auto;
-    }
-
     .pb-buttons--mobile-direction-column .btn {
-        width: 100%;
+        max-width: 100%;
     }
 
     .pb-buttons--mobile-direction-column.pb-buttons--mobile-align-center {

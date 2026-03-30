@@ -34,6 +34,7 @@ class Buttons extends Block {
                     'styleVariant' => 'btn',
                     'buttonId' => '',
                     'buttonClassName' => '',
+                    'buttonWidth' => null,
                 ),
             ),
         ),

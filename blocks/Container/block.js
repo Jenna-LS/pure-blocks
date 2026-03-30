@@ -50,6 +50,21 @@ const MOBILE_WIDTH_OPTIONS = [
 	{ value: 'custom', label: __('Custom Width') },
 ];
 
+const HEIGHT_OPTIONS = [
+	{ value: 'auto', label: __('Fit Content') },
+	{ value: 'screen', label: __('Full Screen') },
+	{ value: 'parent', label: __('Full Height of Parent') },
+	{ value: 'custom', label: __('Custom Height') },
+];
+
+const MOBILE_HEIGHT_OPTIONS = [
+	{ value: 'inherit', label: __('Same as desktop') },
+	{ value: 'auto', label: __('Fit Content') },
+	{ value: 'screen', label: __('Full Screen') },
+	{ value: 'parent', label: __('Full Height of Parent') },
+	{ value: 'custom', label: __('Custom Height') },
+];
+
 function getContainerBlockStyle(attributes) {
 	const style = {
 		...getSpacingStyleVars(attributes, {
@@ -82,6 +97,17 @@ function getContainerBlockStyle(attributes) {
 		style['--pb-container-custom-width-mobile'] = `${attributes.customWidthMobile || 360}px`;
 	}
 
+	if (attributes.heightMode === 'custom' && attributes.customHeight != null) {
+		style['--pb-container-custom-height'] = `${attributes.customHeight}px`;
+	}
+
+	if (
+		attributes.mobileHeightMode === 'custom' &&
+		attributes.customHeightMobile != null
+	) {
+		style['--pb-container-custom-height-mobile'] = `${attributes.customHeightMobile}px`;
+	}
+
 	return style;
 }
 
@@ -102,6 +128,35 @@ function getContainerShellClassNames(attributes) {
 	}
 
 	return classes.join(' ');
+}
+
+function getContainerBlockClassNames(attributes) {
+	const classNames = ['pb-container', 'pb-container-editor'];
+	const heightMode = attributes.heightMode || 'auto';
+	const mobileHeightMode = attributes.mobileHeightMode || 'inherit';
+	const backgroundType = attributes.backgroundType || 'none';
+	const hasBackgroundImage =
+		backgroundType === 'image' && !!attributes.backgroundImageUrl;
+
+	classNames.push(`pb-container--height-${heightMode}`);
+
+	if (backgroundType === 'color' && attributes.backgroundColor) {
+		classNames.push('pb-container--background-color');
+	}
+
+	if (hasBackgroundImage) {
+		classNames.push('pb-container--background-image');
+
+		if (attributes.backgroundOverlayColor) {
+			classNames.push('pb-container--has-overlay');
+		}
+	}
+
+	if (mobileHeightMode !== 'inherit') {
+		classNames.push(`pb-container--height-mobile-${mobileHeightMode}`);
+	}
+
+	return classNames.join(' ');
 }
 
 function getContainerInnerClassNames(attributes) {
@@ -183,12 +238,28 @@ registerBlockType('pure-blocks/container', {
 			type: 'string',
 			default: '',
 		},
+		heightMode: {
+			type: 'string',
+			default: 'auto',
+		},
+		mobileHeightMode: {
+			type: 'string',
+			default: 'inherit',
+		},
+		customHeight: {
+			type: 'number',
+			default: null,
+		},
+		customHeightMobile: {
+			type: 'number',
+			default: null,
+		},
 		...SPACING_ATTRIBUTES,
 	},
 
 	edit: function ({ attributes, setAttributes }) {
 		const blockProps = useBlockProps({
-			className: 'pb-container pb-container-editor',
+			className: getContainerBlockClassNames(attributes),
 			style: getContainerBlockStyle(attributes),
 			id: attributes.anchor || undefined,
 		});
@@ -197,8 +268,18 @@ registerBlockType('pure-blocks/container', {
 			createElement(
 				PanelBody,
 				{ title: __('Wrapper'), initialOpen: true, key: 'wrapper' },
+				createElement(
+					'div',
+					{ className: 'pb-wrapper-group-heading' },
+					__('Width')
+				),
+				createElement(
+					'div',
+					{ className: 'pb-layout-subheading' },
+					__('Desktop')
+				),
 				createElement(RadioControl, {
-					label: __('Width'),
+					label: '',
 					selected: attributes.containerWidth,
 					options: WIDTH_OPTIONS,
 					onChange: (value) => setAttributes({ containerWidth: value }),
@@ -210,12 +291,17 @@ registerBlockType('pure-blocks/container', {
 									value: attributes.customWidth || '',
 									onChange: (value) =>
 										setAttributes({
-											customWidth: value === '' ? null : parseInt(value, 10) || null,
+										customWidth: value === '' ? null : parseInt(value, 10) || null,
 										}),
 							  })
 							: null,
+				createElement(
+					'div',
+					{ className: 'pb-layout-subheading' },
+					__('Mobile')
+				),
 				createElement(RadioControl, {
-					label: __('Width (Mobile)'),
+					label: '',
 					selected: attributes.containerWidthMobile || 'inherit',
 					options: MOBILE_WIDTH_OPTIONS,
 					onChange: (value) => setAttributes({ containerWidthMobile: value }),
@@ -228,6 +314,56 @@ registerBlockType('pure-blocks/container', {
 							onChange: (value) =>
 								setAttributes({
 									customWidthMobile: parseInt(value, 10) || 360,
+								}),
+					  })
+					: null,
+				createElement(
+					'div',
+					{ className: 'pb-wrapper-group-heading' },
+					__('Height')
+				),
+				createElement(
+					'div',
+					{ className: 'pb-layout-subheading' },
+					__('Desktop')
+				),
+				createElement(RadioControl, {
+					label: '',
+					selected: attributes.heightMode || 'auto',
+					options: HEIGHT_OPTIONS,
+					onChange: (value) => setAttributes({ heightMode: value }),
+				}),
+				attributes.heightMode === 'custom'
+					? createElement(TextControl, {
+							label: __('Custom Height (px)'),
+							type: 'number',
+							value: attributes.customHeight || '',
+							onChange: (value) =>
+								setAttributes({
+									customHeight: value === '' ? null : parseInt(value, 10) || null,
+								}),
+					  })
+					: null,
+				createElement(
+					'div',
+					{ className: 'pb-layout-subheading' },
+					__('Mobile')
+				),
+				createElement(RadioControl, {
+					label: '',
+					selected: attributes.mobileHeightMode || 'inherit',
+					options: MOBILE_HEIGHT_OPTIONS,
+					onChange: (value) => setAttributes({ mobileHeightMode: value }),
+				}),
+				attributes.mobileHeightMode === 'custom'
+					? createElement(TextControl, {
+							label: __('Custom Height Mobile (px)'),
+							type: 'number',
+							value: attributes.customHeightMobile || '',
+							onChange: (value) =>
+								setAttributes({
+									customHeightMobile:
+										value === '' ? null : parseInt(value, 10) || null,
 								}),
 					  })
 					: null
@@ -365,6 +501,14 @@ registerBlockType('pure-blocks/container', {
 			createElement(
 				'div',
 				blockProps,
+				attributes.backgroundType === 'image' &&
+				attributes.backgroundImageUrl &&
+				attributes.backgroundOverlayColor
+					? createElement('div', {
+							className: 'pb-container__overlay',
+							'aria-hidden': true,
+					  })
+					: null,
 				createElement(
 					'div',
 					{ className: getContainerShellClassNames(attributes) },

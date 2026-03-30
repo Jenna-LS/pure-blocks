@@ -6,8 +6,18 @@
 	min-height: 160px;
 }
 
+.pb-split-section-editor .pb-split-section__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.pb-split-section-editor .pb-split-section__inner {
+	width: 100%;
+	max-width: 100%;
+	justify-content: flex-start;
+}
+
 .pb-split-section-editor .pb-split-section__inner > .block-editor-inner-blocks > .block-editor-block-list__layout {
-	display: flex;
-	flex-direction: column;
-	gap: 20px;
+	display: block;
+	width: 100%;
 }

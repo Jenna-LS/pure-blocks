@@ -118,7 +118,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ paddingTop: value ?? 0 }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 			}),
 			createElement(RangeControl, {
 				key: 'padding-bottom',
@@ -128,7 +128,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ paddingBottom: value ?? 0 }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 			})
 		);
 	}
@@ -142,7 +142,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ marginTop: value }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 				allowReset: true,
 			}),
 			createElement(RangeControl, {
@@ -153,7 +153,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ marginBottom: value }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 				allowReset: true,
 			})
 		);
@@ -179,7 +179,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ paddingTopMobile: value }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 			}),
 			createElement(RangeControl, {
 				key: 'padding-bottom-mobile',
@@ -191,7 +191,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ paddingBottomMobile: value }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 			})
 		);
 	}
@@ -208,7 +208,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ marginTopMobile: value }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 				allowReset: true,
 			}),
 			createElement(RangeControl, {
@@ -221,7 +221,7 @@ export function renderSpacingPanels({
 				onChange: (value) => setAttributes({ marginBottomMobile: value }),
 				min: 0,
 				max: 240,
-				step: 4,
+				step: 1,
 				allowReset: true,
 			})
 		);

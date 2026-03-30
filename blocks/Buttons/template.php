@@ -82,7 +82,13 @@ $allowed_html = array(
             $open_in_new_tab = ! empty( $button['openInNewTab'] );
             $button_id = ! empty( $button['buttonId'] ) ? sanitize_html_class( $button['buttonId'] ) : '';
             $button_class_name = ! empty( $button['buttonClassName'] ) ? sanitize_text_field( $button['buttonClassName'] ) : '';
+            $button_width = isset( $button['buttonWidth'] ) ? absint( $button['buttonWidth'] ) : 0;
             $button_classes = trim( $style_class . ( $show_arrow ? ' btn-arrow' : '' ) . ( $button_class_name ? ' ' . $button_class_name : '' ) );
+            $button_style = '';
+
+            if ( $button_width > 0 ) {
+                $button_style = 'width: ' . esc_attr( $button_width ) . 'px; max-width: 100%;';
+            }
 
             $rel_values = array();
             if ( $open_in_new_tab && ! empty( $button['relNoOpener'] ) ) {
@@ -106,6 +112,7 @@ $allowed_html = array(
                 <?php echo $button_id ? 'id="' . esc_attr( $button_id ) . '"' : ''; ?>
                 <?php echo $open_in_new_tab ? 'target="_blank"' : ''; ?>
                 <?php echo $rel ? 'rel="' . esc_attr( $rel ) . '"' : ''; ?>
+                <?php echo $button_style ? 'style="' . esc_attr( $button_style ) . '"' : ''; ?>
             >
                 <?php if ( $icon_url ) : ?>
                     <img src="<?php echo $icon_url; ?>" alt="<?php echo $icon_alt; ?>" class="btn-icon" />

@@ -64,6 +64,22 @@ class Container extends Block {
 			'type'    => 'string',
 			'default' => '',
 		),
+		'heightMode' => array(
+			'type'    => 'string',
+			'default' => 'auto',
+		),
+		'mobileHeightMode' => array(
+			'type'    => 'string',
+			'default' => 'inherit',
+		),
+		'customHeight' => array(
+			'type'    => 'number',
+			'default' => null,
+		),
+		'customHeightMobile' => array(
+			'type'    => 'number',
+			'default' => null,
+		),
 		'paddingTop' => array(
 			'type'    => 'number',
 			'default' => 0,

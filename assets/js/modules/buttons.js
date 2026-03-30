@@ -37,6 +37,7 @@ export const BUTTONS_ATTRIBUTES = {
 				styleVariant: 'btn',
 				buttonId: '',
 				buttonClassName: '',
+				buttonWidth: null,
 			},
 		],
 	},
@@ -58,6 +59,7 @@ export function getDefaultButton() {
 		styleVariant: 'btn',
 		buttonId: '',
 		buttonClassName: '',
+		buttonWidth: null,
 	};
 }
 
@@ -239,6 +241,20 @@ export function renderButtonsPanel({
 						onChange: (value) =>
 							onUpdateButton(index, 'buttonClassName', value),
 					}),
+					createElement(TextControl, {
+						label: __('Width (px)'),
+						type: 'number',
+						value:
+							button.buttonWidth === null || button.buttonWidth === undefined
+								? ''
+								: button.buttonWidth,
+						onChange: (value) =>
+							onUpdateButton(
+								index,
+								'buttonWidth',
+								value === '' ? null : parseInt(value, 10) || null
+							),
+					}),
 					createElement(ToggleControl, {
 						label: __('Open in new tab'),
 						checked: !!button.openInNewTab,
@@ -307,6 +323,13 @@ export function renderButtonPreview(button, key) {
 
 	if (button.buttonId) {
 		linkProps.id = button.buttonId;
+	}
+
+	if (button.buttonWidth) {
+		linkProps.style = {
+			width: `${button.buttonWidth}px`,
+			maxWidth: '100%',
+		};
 	}
 
 	if (button.openInNewTab) {
